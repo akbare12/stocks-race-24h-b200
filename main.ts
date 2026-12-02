@@ -18,6 +18,7 @@ const PACER_SIZE = 6n * MIC;
 const RESERVE = 42n * MIC;
 const MIN_BUY = 1n * MIC;
 const PACER_TARGET_FILLED = 26;
+const MAX_ORDERS_PER_BAR = 16;
 
 interface BarPoint { h: bigint; l: bigint; c: bigint }
 interface Pending { role: string; symbol: string }
@@ -127,7 +128,7 @@ await runBars({
       for (const symbol of ['QQQX', 'SPYX', 'NVDAX', 'TSLAX']) {
         addSell('exit', symbol, positionQty(state, symbol));
       }
-      return orders.slice(0, 16);
+      return orders.slice(0, MAX_ORDERS_PER_BAR);
     }
 
     // Volatility leg exit: stop, or trailing give-back after arming.
@@ -199,6 +200,6 @@ await runBars({
       }
     }
 
-    return orders.slice(0, 16);
+    return orders.slice(0, MAX_ORDERS_PER_BAR);
   },
 });
